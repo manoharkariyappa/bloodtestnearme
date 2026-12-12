@@ -1,6 +1,10 @@
 [pre_model_sync]
 # Patches added in this section will be executed before doctypes are migrated
 # Read docs to understand patches: https://frappeframework.com/docs/v14/user/en/database-migrations
+bloodtestnearme.patches.create_dashboard_roles
+bloodtestnearme.patches.create_trigun_user_role
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
+bloodtestnearme.patches.backfill_order_company
+bloodtestnearme.patches.grant_technician_page_read

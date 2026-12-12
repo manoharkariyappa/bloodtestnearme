@@ -1,0 +1,21 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-12 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {"fieldname": "audit_date", "fieldtype": "Date", "label": "Audit Date", "reqd": 1},
+  {"fieldname": "content_type", "fieldtype": "Data", "label": "Content Type"},
+  {"fieldname": "content_name", "fieldtype": "Data", "label": "Content Name"},
+  {"fieldname": "url", "fieldtype": "Data", "label": "URL"},
+  {"fieldname": "issue_type", "fieldtype": "Select", "label": "Issue Type", "options": "thin-content\nmissing-meta-title\nmissing-meta-description\nduplicate-content"},
+  {"fieldname": "details", "fieldtype": "Small Text", "label": "Details"}
+ ],
+ "index_web_pages_for_search": 0,
+ "module": "Bloodtestnearme",
+ "name": "SEO Content Audit",
+ "permissions": [{"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1}],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

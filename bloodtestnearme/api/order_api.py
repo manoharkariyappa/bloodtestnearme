@@ -254,6 +254,9 @@ def create_order():
         order.age = data.get("age")
         order.email = data.get("email")
         order.mobile_number = data.get("mobile_number")
+        order.company = frappe.defaults.get_global_default("company")
+        if not order.company or not frappe.db.exists("Company", order.company):
+            frappe.throw("Configure a valid global default Company before accepting online orders.")
         order.address = data.get("address")
         order.gender = data.get("gender")
         order.pincode = data.get("pincode")

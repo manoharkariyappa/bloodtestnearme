@@ -11,8 +11,33 @@
  "idx": 0,
  "indicator_color": "green",
  "is_hidden": 0,
- "label": "Triguna Dashboard",
- "links": [],
+ "label": "Bloodtest Dashboard",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dashboards",
+   "link_count": 1,
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "child": 1,
+   "collapsible": 0,
+   "hidden": 0,
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Bloodtest Dashboard",
+   "link_to": "",
+   "link_type": "URL",
+   "onboard": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "url": "/desk/bloodtestnearme/bloodtest-dashboard",
+   "type": "Link"
+  }
+ ],
  "modified": "2026-02-03 12:36:53.265827",
  "modified_by": "Administrator",
  "module": "Bloodtestnearme",
@@ -58,5 +83,5 @@
  "roles": [],
  "sequence_id": 34.0,
  "shortcuts": [],
- "title": "Triguna Dashboard"
+ "title": "Bloodtest Dashboard"
 }

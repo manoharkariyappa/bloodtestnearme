@@ -17,6 +17,11 @@
   "url",
   "meta_title",
   "meta_description",
+  "author_name",
+  "author_credentials",
+  "reviewer_name",
+  "reviewer_credentials",
+  "medical_reviewed_on",
   "column_break_mqsb",
   "header_image",
   "description_heading_3",
@@ -135,6 +140,31 @@
    "fieldname": "meta_description",
    "fieldtype": "Small Text",
    "label": "Meta Description"
+  },
+  {
+   "fieldname": "author_name",
+   "fieldtype": "Data",
+   "label": "Author Name"
+  },
+  {
+   "fieldname": "author_credentials",
+   "fieldtype": "Data",
+   "label": "Author Credentials"
+  },
+  {
+   "fieldname": "reviewer_name",
+   "fieldtype": "Data",
+   "label": "Medical Reviewer Name"
+  },
+  {
+   "fieldname": "reviewer_credentials",
+   "fieldtype": "Data",
+   "label": "Medical Reviewer Credentials"
+  },
+  {
+   "fieldname": "medical_reviewed_on",
+   "fieldtype": "Date",
+   "label": "Medical Reviewed On"
   }
  ],
  "grid_page_length": 50,

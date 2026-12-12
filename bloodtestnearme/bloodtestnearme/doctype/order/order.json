@@ -6,6 +6,7 @@
  "field_order": [
   "section_break_2b4l",
   "customer_name",
+    "company",
   "age",
   "email",
   "mobile_number",
@@ -52,6 +53,15 @@
    "label": "Customer Name",
    "reqd": 1
   },
+    {
+     "fieldname": "company",
+     "fieldtype": "Link",
+     "in_list_view": 1,
+     "in_standard_filter": 1,
+     "label": "Company",
+    "options": "Company",
+    "reqd": 1
+    },
   {
    "fieldname": "age",
    "fieldtype": "Int",
@@ -261,6 +271,25 @@
    "report": 1,
    "role": "System Manager",
    "share": 1,
+   "write": 1
+    },
+    {
+     "create": 1,
+     "email": 1,
+     "print": 1,
+     "read": 1,
+     "report": 1,
+     "role": "Bloodtest Admin",
+     "write": 1
+    },
+    {
+     "read": 1,
+     "role": "Technician",
+     "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Trigun User",
    "write": 1
   }
  ],

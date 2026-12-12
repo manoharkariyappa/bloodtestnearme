@@ -1,0 +1,22 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<article class="container">
+  <header>
+    <h1>{{ blog.description_heading_1 }}</h1>
+    {% if blog.blog_date %}<time datetime="{{ blog.blog_date }}">{{ blog.blog_date }}</time>{% endif %}
+    {% if blog.author_name or blog.reviewer_name %}<p>
+      {% if blog.author_name %}Written by {{ blog.author_name }}{% if blog.author_credentials %}, {{ blog.author_credentials }}{% endif %}.{% endif %}
+      {% if blog.reviewer_name %} Medically reviewed by {{ blog.reviewer_name }}{% if blog.reviewer_credentials %}, {{ blog.reviewer_credentials }}{% endif %}{% if blog.medical_reviewed_on %} on {{ blog.medical_reviewed_on }}{% endif %}.{% endif %}
+    </p>{% endif %}
+  </header>
+  {% if blog.header_image %}<img src="{{ blog.header_image }}" alt="{{ blog.description_heading_1 }}" loading="eager">{% endif %}
+  {% if blog.description_1 %}<section><h2>{{ blog.description_heading_1 }}</h2>{{ blog.description_1 }}</section>{% endif %}
+  {% if blog.description_2 %}<section><h2>{{ blog.description_heading_2 }}</h2>{{ blog.description_2 }}</section>{% endif %}
+  {% if blog.description_3 %}<section><h2>{{ blog.description_heading_3 }}</h2>{{ blog.description_3 }}</section>{% endif %}
+  {% if blog.description_4 %}<section><h2>{{ blog.description_heading_4 }}</h2>{{ blog.description_4 }}</section>{% endif %}
+  {% if blog.custom_html %}<section>{{ blog.custom_html }}</section>{% endif %}
+  <section aria-label="Related blood test packages"><h2>Related blood test packages</h2><ul>{% for package in related_packages %}<li><a href="/package/{{ package.url }}">{{ package.title or package.package_name }}</a></li>{% endfor %}</ul></section>
+  <section aria-label="Related health articles"><h2>Related health articles</h2><ul>{% for related in related_blogs %}<li><a href="/blog/{{ related.url }}">{{ related.description_heading_1 }}</a></li>{% endfor %}</ul></section>
+</article>
+<script type="application/ld+json">{{ {"@context":"https://schema.org", "@type":"Article", "headline": blog.description_heading_1, "description": blog.meta_description, "datePublished": blog.blog_date, "author": {"@type":"Person", "name": blog.author_name or "Triguna Healthcare"}, "reviewedBy": ({"@type":"Person", "name": blog.reviewer_name} if blog.reviewer_name else none)} | tojson }}</script>
+{% endblock %}

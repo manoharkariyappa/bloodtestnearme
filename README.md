@@ -12,6 +12,22 @@ bench get-app $URL_OF_THIS_REPO --branch develop
 bench install-app bloodtestnearme
 ```
 
+### Frontend
+
+The Vue 3 frontend built with Frappe UI is in `frontend/`.
+
+```bash
+cd apps/bloodtestnearme/frontend
+yarn install
+yarn dev
+```
+
+For production, build the frontend with `yarn build`. The build output is written to the app's `public/frontend/` directory.
+
+Open the Vue dashboard inside Frappe Desk at `/app/bloodtest-dashboard`, or select **Vue Dashboard** from the **Triguna Dashboard** workspace. The old `/app/dashbord` route redirects to the Vue page. After adding or renaming the Desk page, reload its metadata with `bench --site <site> reload-doc bloodtestnearme page bloodtest-dashboard`, then rebuild Desk assets with `bench build --app bloodtestnearme`.
+
+In development only, add `"ignore_csrf": 1` to the site's `site_config.json` if requests from the Vite dev server fail with CSRF errors. Do not enable this setting in production.
+
 ### Contributing
 
 This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:

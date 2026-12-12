@@ -1,0 +1,20 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<main class="container">
+  <h1>Blood Test Health Articles</h1>
+  <p>Practical guidance about blood tests, preparation, results, and preventive health.</p>
+  <section aria-label="Health articles">
+    {% for blog in blogs %}
+    <article>
+      <h2><a href="/blog/{{ blog.url }}">{{ blog.description_heading_1 }}</a></h2>
+      {% if blog.blog_date %}<time datetime="{{ blog.blog_date }}">{{ blog.blog_date }}</time>{% endif %}
+      <p>{{ blog.meta_description or "Read the latest health article." }}</p>
+    </article>
+    {% endfor %}
+  </section>
+  <aside aria-label="Related blood test packages">
+    <h2>Related blood test packages</h2>
+    <ul>{% for package in packages %}<li><a href="/package/{{ package.url }}">{{ package.title or package.package_name }}</a></li>{% endfor %}</ul>
+  </aside>
+</main>
+{% endblock %}

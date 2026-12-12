@@ -25,7 +25,12 @@ def get_blogs():
             "custom_html",
             "url",
             "meta_title",
-            "meta_description"
+            "meta_description",
+            "author_name",
+            "author_credentials",
+            "reviewer_name",
+            "reviewer_credentials",
+            "medical_reviewed_on"
         ],
         order_by="creation desc"
     )
@@ -91,7 +96,12 @@ def get_blog(blog_name=None, url=None):
             "custom_html": blog.custom_html,
             "url": blog.url,
             "meta_title": blog.meta_title,
-            "meta_description": blog.meta_description
+            "meta_description": blog.meta_description,
+            "author_name": blog.author_name,
+            "author_credentials": blog.author_credentials,
+            "reviewer_name": blog.reviewer_name,
+            "reviewer_credentials": blog.reviewer_credentials,
+            "medical_reviewed_on": blog.medical_reviewed_on
         }
 
     except frappe.DoesNotExistError:

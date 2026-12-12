@@ -82,11 +82,15 @@ override_whitelisted_methods = {
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/bloodtestnearme/css/bloodtestnearme.css"
-# app_include_js = "/assets/bloodtestnearme/js/bloodtestnearme.js"
+app_include_js = "/assets/bloodtestnearme/js/bloodtestnearme.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/bloodtestnearme/css/bloodtestnearme.css"
-# web_include_js = "/assets/bloodtestnearme/js/bloodtestnearme.js"
+web_include_js = "/assets/bloodtestnearme/js/seo-referrals.js"
+
+scheduler_events = {
+    "daily": ["bloodtestnearme.api.seo.run_content_audit"]
+}
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "bloodtestnearme/public/scss/website"

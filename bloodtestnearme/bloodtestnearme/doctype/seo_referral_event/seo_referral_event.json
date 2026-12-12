@@ -1,0 +1,20 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-12 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {"fieldname": "event_date", "fieldtype": "Date", "label": "Event Date", "reqd": 1},
+  {"fieldname": "source", "fieldtype": "Data", "label": "Source", "reqd": 1},
+  {"fieldname": "referrer_host", "fieldtype": "Data", "label": "Referrer Host"},
+  {"fieldname": "landing_path", "fieldtype": "Data", "label": "Landing Path"},
+  {"fieldname": "is_ai_referral", "fieldtype": "Check", "label": "AI Referral"}
+ ],
+ "index_web_pages_for_search": 0,
+ "module": "Bloodtestnearme",
+ "name": "SEO Referral Event",
+ "permissions": [{"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1}],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

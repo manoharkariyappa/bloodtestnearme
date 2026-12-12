@@ -1,0 +1,36 @@
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import fs from 'fs'
+import path from 'path'
+import { getProxyOptions } from 'frappe-ui/src/utils/vite-dev-server'
+
+const siteConfigPath = '../../../sites/common_site_config.json'
+const webserver_port = fs.existsSync(siteConfigPath)
+  ? JSON.parse(fs.readFileSync(siteConfigPath, 'utf8')).webserver_port
+  : 8000
+
+// https://vitejs.dev/config/
+export default defineConfig({
+  base:
+    process.env.NODE_ENV === 'production'
+      ? '/assets/bloodtestnearme/frontend/'
+      : '/',
+  plugins: [vue()],
+  server: {
+    port: 8080,
+    proxy: getProxyOptions({ port: webserver_port }),
+  },
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, 'src'),
+    },
+  },
+  build: {
+    outDir: `../${path.basename(path.resolve('..'))}/public/frontend`,
+    emptyOutDir: true,
+    target: 'es2015',
+  },
+  optimizeDeps: {
+    include: ['frappe-ui > feather-icons', 'showdown', 'engine.io-client'],
+  },
+})

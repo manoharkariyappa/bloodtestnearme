@@ -1,0 +1,20 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<main class="container">
+  <article>
+    <h1>{{ package.header_tag or package.title or package.package_name }}</h1>
+    {% if package.image %}<img src="{{ package.image }}" alt="{{ package.package_name }}" loading="eager">{% endif %}
+    <p>{{ package.description }}</p>
+    <dl>
+      {% if package.number_of_test %}<dt>Tests included</dt><dd>{{ package.number_of_test }}</dd>{% endif %}
+      {% if package.sample_type %}<dt>Sample type</dt><dd>{{ package.sample_type }}</dd>{% endif %}
+      {% if package.fasting_required %}<dt>Fasting required</dt><dd>{{ package.fasting_required }}</dd>{% endif %}
+    </dl>
+    {% if related_tests %}<section aria-label="Included tests"><h2>Tests included in this package</h2><ul>{% for test in related_tests %}<li>{{ test }}</li>{% endfor %}</ul></section>{% endif %}
+    <a href="/order/new-order?package={{ package.name1 }}">Book this package</a>
+  </article>
+  <section aria-label="Related packages"><h2>Related packages</h2><ul>{% for related in related_packages %}<li><a href="/package/{{ related.url }}">{{ related.title or related.package_name }}</a></li>{% endfor %}</ul></section>
+  <section aria-label="Related health articles"><h2>Related health articles</h2><ul>{% for blog in related_blogs %}<li><a href="/blog/{{ blog.url }}">{{ blog.description_heading_1 }}</a></li>{% endfor %}</ul></section>
+</main>
+<script type="application/ld+json">{{ {"@context":"https://schema.org", "@type":"Product", "name": package.package_name, "description": package.description, "image": package.image, "offers": {"@type":"Offer", "price": package.discounted_price or package.actual_price, "priceCurrency":"INR", "availability":"https://schema.org/InStock"}} | tojson }}</script>
+{% endblock %}
